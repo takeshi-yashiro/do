@@ -42,6 +42,12 @@ dir_config('pgsql-server', config_value('includedir-server'), config_value('libd
 dir_config('pgsql-client', config_value('includedir'), config_value('libdir'))
 dir_config('pgsql-win32') if RUBY_PLATFORM =~ /mswin|mingw/
 
+# PostgreSQL's server headers may depend on headers from other packages (for
+# example libintl.h from gettext on Homebrew macOS). These include paths are
+# provided by pg_config --cppflags, but are not included by dir_config.
+postgres_cppflags = config_value('cppflags')
+$CPPFLAGS << " #{postgres_cppflags}" if postgres_cppflags && !postgres_cppflags.empty?
+
 desired_functions = %w(localtime_r gmtime_r PQsetClientEncoding pg_encoding_to_char PQfreemem rb_thread_fd_select)
 compat_functions = %w(PQescapeString PQexecParams)
 
