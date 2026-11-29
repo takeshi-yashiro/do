@@ -425,8 +425,8 @@ VALUE do_mysql_cConnection_initialize(VALUE self, VALUE uri) {
   MYSQL *db = mysql_init(NULL);
 #ifdef MARIADB_BASE_VERSION
   my_bool enforce = 0, verify = 0;
-  mysql_optionsv(conn, MYSQL_OPT_SSL_ENFORCE, (void *)&enforce_ssl);
-  mysql_optionsv(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, (void *)&verify_cert);
+  mysql_optionsv(conn, MYSQL_OPT_SSL_ENFORCE, (void *)&enforce);
+  mysql_optionsv(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, (void *)&verify);
 #else
   unsigned int ssl_mode = SSL_MODE_DISABLED;
   mysql_options(db, MYSQL_OPT_SSL_MODE, &ssl_mode);
