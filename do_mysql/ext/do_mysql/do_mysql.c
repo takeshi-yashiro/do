@@ -423,6 +423,8 @@ VALUE do_mysql_cConnection_initialize(VALUE self, VALUE uri) {
   rb_iv_set(self, "@encoding", rb_str_new2(encoding));
 
   MYSQL *db = mysql_init(NULL);
+  unsigned int ssl_mode = SSL_MODE_DISABLED;
+  mysql_options(db, MYSQL_OPT_SSL_MODE, &ssl_mode);
 
   do_mysql_full_connect(self, db);
   rb_iv_set(self, "@uri", uri);
